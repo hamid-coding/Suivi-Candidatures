@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "General",
+      "title": "Général",
+      "template": "General"
+    }
+  ],
+  "records": {
+    "General": []
+  }
+}
