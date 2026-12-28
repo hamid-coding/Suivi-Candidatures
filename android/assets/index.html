@@ -1,0 +1,357 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Suivi Candidatures</title>
+<style>
+:root{--navy:#112b3f;--teal:#087f73;--green:#e4f7f0;--bg:#f1f6f7;--card:#fff;--ink:#172f3e;--muted:#647987;--line:#dbe7ea;--yellow:#a06012;--shadow:0 4px 18px rgba(17,43,63,.055)}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}.hide,[hidden]{display:none!important}
+header{background:linear-gradient(150deg,#0f283c,#194a53);color:white;padding:18px 17px 20px}.header-inner{max-width:900px;margin:auto;display:flex;align-items:center;gap:11px}.header-icon{width:45px;height:45px;flex:none;border-radius:13px;background:#5ed5b9;color:#123a3c;display:grid;place-items:center;font-size:25px;font-weight:900}.brand{font-size:19px;letter-spacing:-.4px;font-weight:800;line-height:1.2}.eyebrow{font-weight:700;font-size:10px;letter-spacing:1.6px;color:#a7e9db}.grow{flex:1;min-width:0}.gear{background:#ffffff14;color:white;border:1px solid #ffffff49;border-radius:12px;min-width:43px;height:43px;font-weight:800;font-size:20px}
+main{max-width:900px;margin:auto;padding:17px 15px 105px}.hero{padding:2px 2px 6px}h1{font-size:25px;line-height:1.18;letter-spacing:-.5px;margin:0 0 6px}h2{font-size:17px;letter-spacing:-.2px;margin:0 0 10px}.sub,.caption{color:var(--muted);font-size:13px}.caption{font-size:12px}.section{margin-top:17px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow);margin-bottom:10px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.stack{display:grid;gap:9px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{min-width:0;text-align:left;border:1px solid var(--line);padding:12px;background:var(--card);border-radius:15px;box-shadow:var(--shadow);color:var(--ink)}.metric-icon{width:31px;height:31px;display:grid;place-items:center;font-size:18px;background:#e8f3f6;border-radius:9px;margin-bottom:7px}.number{font-size:29px;line-height:1.05;font-variant-numeric:tabular-nums;font-weight:850;letter-spacing:-.5px;color:var(--navy)}.metric small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.metrics .metric.accent{background:#0b8072;border-color:#0b8072;color:#fff}.metric.accent .number,.metric.accent small{color:white}.metric.accent .metric-icon{background:#ffffff24;color:white}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:750;background:#e8eff3;color:#31536a;padding:5px 8px;border-radius:8px;line-height:1.2}.chip.good{background:#ddf6e9;color:#14704e}.chip.warn{background:#fff1d9;color:#905809}.chip.bad{background:#fde5e6;color:#aa3841}.chip.future{background:#e3ecff;color:#365aac}.badge{border:1px solid var(--line);border-radius:9px;padding:4px 7px;font-size:11px;color:var(--muted);font-weight:700}
+.source-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:11px;font-size:19px}.Etat{background:#e8eeff;color:#435da8}.Prive{background:#e1f4ef;color:#0b8172}.Ecole{background:#ffefd9;color:#a45b20}.Entretien{background:#f2eaff;color:#7950a5}
+.upcoming{border-left:4px solid #0b8072}.event{padding:10px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}.event:last-child{border-bottom:0;padding-bottom:0}.event-date{flex:none;width:49px;height:53px;background:#e8f7f3;color:#0d786c;border-radius:12px;text-align:center;padding:4px;font-size:11px;font-weight:750}.event-date strong{display:block;font-size:21px;line-height:1.08}.event-title{font-weight:750;word-break:break-word}.event-sub{font-size:12px;color:var(--muted)}
+.bars{display:grid;gap:10px}.bar-row{display:grid;grid-template-columns:minmax(0,100px) 1fr auto;gap:9px;align-items:center;font-size:12px}.bar-label{color:var(--muted);overflow-wrap:anywhere}.track{height:8px;border-radius:8px;background:#edf2f4;overflow:hidden}.fill{height:100%;border-radius:8px;background:var(--teal);display:block}.bar-value{font-variant-numeric:tabular-nums;font-weight:800;color:var(--navy)}
+.chart{display:flex;align-items:flex-end;gap:10px;min-height:145px;overflow-x:auto;padding-top:8px}.col{flex:1;min-width:36px;display:flex;align-items:center;flex-direction:column;gap:4px;justify-content:flex-end;font-size:11px;color:var(--muted);height:145px}.col strong{color:var(--navy);font-size:12px}.chart-bar{width:min(90%,34px);border-radius:7px 7px 3px 3px;background:linear-gradient(#3ab79e,#0b8072);min-height:3px}
+.primary,.secondary,.danger,.small-btn{border-radius:11px;border:1px solid var(--line);min-height:43px;padding:10px 13px;font-weight:750;font-size:13px;background:white;color:var(--navy)}.primary{background:var(--teal);color:white;border-color:var(--teal)}.secondary{background:#eef7f6;color:#0b7569;border-color:#cce5e1}.danger{color:#a8343b;background:#fff5f5;border-color:#efd7d9}.small-btn{min-height:36px;padding:7px 10px;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters>*{flex:1;min-width:125px}
+input,select,textarea{width:100%;border:1px solid #cbdde1;border-radius:11px;background:white;color:var(--ink);padding:11px;font-size:15px;min-height:45px}textarea{resize:vertical;min-height:70px}.searchbox{display:flex;align-items:center;gap:8px;margin:12px 0 8px}.searchbox input{flex:1;min-width:0}.listtop{margin:11px 0 9px}.title-main{font-size:15px;font-weight:780;word-break:break-word}.listcard{padding:13px}.listcard[role=button]{cursor:pointer}.list-meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0;align-items:center}.long{overflow-wrap:anywhere}.empty{border:1px dashed #bccfd5;background:#f9fcfc;border-radius:13px;padding:17px;text-align:center;color:var(--muted);font-size:14px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px 3px max(5px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px #15354b0d}.bottomnav button{border:0;background:transparent;color:#6a7e88;font-size:10px;font-weight:750;padding:4px 0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:nowrap}.bottomnav .nav-icon{width:30px;height:28px;font-size:19px;display:grid;place-items:center;line-height:1;border-radius:9px}.bottomnav button.active{color:#0a796a}.bottomnav button.active .nav-icon{background:#e0f5ef}
+.overlay{position:fixed;inset:0;z-index:20;background:#102c3c8f;display:flex;align-items:flex-end}.dialog{width:100%;max-width:900px;margin:auto auto 0;background:var(--bg);border-radius:20px 20px 0 0;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}.dialog-head{flex:none;display:flex;align-items:center;gap:10px;padding:14px 16px;background:white;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0}.dialog-body{overflow-y:auto;padding:15px 16px 24px}.dialog-footer{background:white;padding:10px 14px;display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);flex:none}.dialog-footer .primary{flex:1}.field{display:grid;gap:5px;margin:0 0 12px}.field label{font-size:13px;font-weight:750;color:var(--ink)}.field .caption{font-size:12px}.linked{display:flex;gap:5px;flex-wrap:wrap}.form-error{color:#a8343b;font-size:13px;min-height:18px}.settings-block{padding:13px;background:#e8f5f1;border:1px solid #d3e9e2;border-radius:13px;font-size:13px;color:#315e59}.notice{position:fixed;bottom:72px;left:12px;right:12px;max-width:600px;margin:auto;z-index:30;background:#143b4b;color:white;padding:13px 16px;border-radius:12px;box-shadow:0 5px 20px #143b4b33;font-size:13px}.notice:empty{display:none}
+@media(min-width:650px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.dialog{border-radius:20px;align-self:center;margin:auto;max-width:680px}.bottomnav{max-width:900px;margin:auto}.bar-row{grid-template-columns:145px 1fr auto}}@media(max-width:350px){main{padding:13px 10px 105px}.metric{padding:10px}.number{font-size:24px}.bar-row{grid-template-columns:minmax(0,78px) 1fr auto}.bottomnav button{font-size:9px}}
+#newCategoryName,#newCategoryTemplate{width:100%;margin:7px 0 14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)} label:has(#newCategoryName),label:has(#newCategoryTemplate){display:block;font-weight:650;margin-top:12px}  .category-row{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:9px}.category-row:last-child{border-bottom:0}.category-row .actions{margin:0;flex-wrap:wrap}.category-row .actions button{flex:0 1 auto} </style></head>
+<body>
+<header><div class="header-inner"><div class="header-icon">▣</div><div class="grow"><div class="eyebrow">CARRIÈRE • HORS LIGNE</div><div class="brand">Suivi Candidatures</div></div><button class="gear" id="dataButton" aria-label="Sauvegardes et données">⚙</button></div></header>
+<main id="main"></main>
+<nav class="bottomnav" id="nav" aria-label="Navigation">
+<button data-tab="dashboard" class="active"><span class="nav-icon">▥</span>Tableau</button>
+<button data-tab="categories"><span class="nav-icon">▧</span>Catégories</button>
+<button data-tab="data"><span class="nav-icon">≡</span>Données</button></nav>
+<div id="overlay" class="overlay hide" role="dialog" aria-modal="true" aria-labelledby="formTitle"><div class="dialog"><div class="dialog-head"><div class="grow"><div class="caption" id="formCategory"></div><h2 id="formTitle">Modifier</h2></div><button id="closeForm" class="small-btn" aria-label="Fermer">✕</button></div>
+<div class="dialog-body" id="formFields"></div><div class="dialog-footer"><button id="deleteRecord" class="danger">Supprimer</button><button id="cancelForm" class="small-btn">Annuler</button><button id="saveRecord" class="primary">Enregistrer</button></div></div></div>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const TEMPLATES={
+Etat:{title:"État",icon:"▤",desc:"Concours et établissements publics",name:"etablissement",fields:[
+["etablissement","Établissement"],["date_postule","Date de candidature","date"],["delai","Délai / date limite","mixed"],["date_resultat","Date de résultat","date"],["lien","Lien de candidature","link"],["resultat","Résultat / lien du résultat","link"],["acces","Accès"]]},
+Prive:{title:"Privé",icon:"▣",desc:"Offres d’emploi et candidatures",name:"poste",fields:[
+["poste","Poste"],["entreprise","Entreprise"],["cabinet","Cabinet"],["type_contrat","Type de contrat"],["ville","Ville"],["mail","Mail / contact","mail"],["date_postule","Date de candidature","mixed"],["delai","Délai / état de l’offre","mixed"],["lien_linkedin","Lien de l’offre","link"],["premier_appel","1er appel","date"],["premier_entretien","1er entretien","date"]]},
+Ecole:{title:"Écoles",icon:"▧",desc:"Établissements et contacts",name:"ecole",fields:[
+["ecole","École"],["ville","Ville"],["site_web","Site web","link"],["mail","Mail","mail"],["telephone","Téléphone","phone"],["date_postule","Date de candidature","date"]]},
+Entretien:{title:"Entretiens",icon:"◷",desc:"Suivi des appels et rendez-vous",name:"entreprise",fields:[
+["entreprise","Entreprise"],["date","Date","date"],["mail","Mail","mail"],["date_entretien","Date d’entretien","date"]]}
+};
+TEMPLATES.General={title:"Général",icon:"▣",desc:"Mes candidatures",name:"poste",fields:[
+ ["poste","Poste / intitulé"],["entreprise","Entreprise / organisme"],["date_postule","Date","date"],["mail","Mail","mail"],["ville","Ville"],["lien_linkedin","Lien de l’offre","link"],["type_contrat","Type de contrat"],["delai","Délai / date limite","mixed"],["premier_entretien","Date d’entretien (facultative)","date"]]};
+let CATEGORY={},CATS=[];
+const DEFAULT_CATEGORY={id:"General",title:"Général",template:"General"};
+function applyCategories(m){CATEGORY=Object.create(null);for(const c of m.categories)CATEGORY[c.id]={...TEMPLATES[c.template],title:c.title,kind:c.template};CATS=Object.keys(CATEGORY);}
+function kind(c){return CATEGORY[c]?.kind||"General";}
+function jobKind(c){return ["General","Prive"].includes(kind(c));}
+function specs(data){
+ if(Array.isArray(data.categories))return data.categories;
+ const legacy=["Etat","Prive","Ecole","Entretien"];
+ if(data.records&&legacy.every(x=>Array.isArray(data.records[x]))&&Object.keys(data.records).length===4)
+  return legacy.map(id=>({id,title:TEMPLATES[id].title,template:id}));
+ throw Error("Catégories incompatibles.");
+}
+const MANUAL=["","À suivre","À contacter","En attente","Candidature envoyée","Relance prévue","Appel reçu","Entretien prévu","Entretien passé","Délai dépassé","Expirée","Refusée","Acceptée","Résultat renseigné","Terminé"];
+const FMT=new Intl.NumberFormat("fr-FR");
+let model={version:1,categories:[DEFAULT_CATEGORY],records:{General:[]}},tab="dashboard",query="",statusFilter="",sortMode="recent",monthFilter="",pageLimit=30,editing=null,loadFailed=false,noticeTimer=0;
+applyCategories(model);
+const $=id=>document.getElementById(id);
+function elem(tag,cls,txt){let x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=String(txt);return x;}
+function button(txt,cls,fn){const b=elem("button",cls,txt);b.type="button";b.onclick=fn;return b;}
+function invoke(name,...args){let a=window.CandidaturesAndroid;return a&&typeof a[name]==="function"?a[name](...args):undefined;}
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function clean(v){return typeof v==="string"?v:"";}
+function norm(v){return clean(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
+function iso(v){if(typeof v!=="string")return null;let m=v.match(/^([0-9]{4})-([0-9]{2})-([0-9]{2})(?:T[0-9:.]+)?$/);if(!m)return null;let d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]?m[1]+"-"+m[2]+"-"+m[3]:null;}
+function localToday(){let d=new Date(),pad=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function displayDate(v,short=false){let s=iso(v);if(!s)return clean(v)||"—";let [a,m,d]=s.split("-").map(Number);return new Date(a,m-1,d).toLocaleDateString("fr-FR",short?{day:"2-digit",month:"short"}:{day:"2-digit",month:"short",year:"numeric"});}
+function dayName(v){let s=iso(v);if(!s)return "";let [a,m,d]=s.split("-").map(Number);return new Date(a,m-1,d).toLocaleDateString("fr-FR",{weekday:"long"});}
+function number(v){return FMT.format(v);}
+function displayName(r,cat){let f=r.fields;return clean(f[CATEGORY[cat].name]).trim()||"Sans intitulé";}
+function dateFor(r,cat){let f=r.fields;return kind(cat)==="Entretien"?(iso(f.date_entretien)||iso(f.date)):iso(f.date_postule);}
+function derived(r,cat,today=localToday()){
+ const f=r.fields;if(r.manualStatus)return r.manualStatus;
+ if(kind(cat)==="Ecole")return iso(f.date_postule)?"Candidature envoyée":"À contacter";
+ if(kind(cat)==="Entretien"){const v=iso(f.date_entretien);return v?(v>=today?"Entretien prévu":"Entretien passé"):"À suivre";}
+ if(jobKind(cat)){
+  const d=norm(f.delai);
+  if(d==="rejeter"||d==="rejete"||d==="refuse")return "Refusée";
+  if(d==="expire"||d==="expiree")return "Expirée";
+  const i=iso(f.premier_entretien);if(i)return i>=today?"Entretien prévu":"Entretien passé";
+  if(iso(f.premier_appel))return "Appel reçu";
+  if(norm(f.date_postule)==="att")return "En attente";
+  if(iso(f.delai)&&iso(f.delai)<today)return "Délai dépassé";
+  return iso(f.date_postule)?"Candidature envoyée":"À suivre";
+ }
+ if(iso(f.date_resultat))return "Résultat renseigné";
+ if(iso(f.delai)&&iso(f.delai)<today)return "Délai dépassé";
+ return iso(f.date_postule)?"Candidature envoyée":"À suivre";
+}
+function badgeClass(s){return ["Acceptée","Candidature envoyée","Appel reçu","Résultat renseigné"].includes(s)?"good":["Refusée","Expirée"].includes(s)?"bad":["Entretien prévu","Relance prévue"].includes(s)?"future":["En attente","Délai dépassé","À contacter"].includes(s)?"warn":"";}
+function validate(data){
+ if(!data||data.version!==1||!data.records||typeof data.records!=="object")throw Error("Sauvegarde incompatible.");
+ const categories=specs(data);
+ if(categories.length<1||categories.length>50||Object.keys(data.records).length!==categories.length)throw Error("Catégories invalides.");
+ let out={version:1,categories:[],records:{}},ids=new Set(),catIds=new Set(),names=new Set();
+ for(const ca of categories){
+   if(!ca||typeof ca.id!=="string"||!(/^[A-Za-z0-9_-]{1,64}$/).test(ca.id)||["__proto__","constructor","prototype","dashboard","data","categories"].includes(ca.id)||catIds.has(ca.id)||typeof ca.title!=="string"||!ca.title.trim()||ca.title.length>40||names.has(norm(ca.title))||!Object.hasOwn(TEMPLATES,ca.template)||!Array.isArray(data.records[ca.id]))throw Error("Catégorie invalide ou dupliquée.");
+   catIds.add(ca.id);names.add(norm(ca.title));out.categories.push({id:ca.id,title:ca.title.trim(),template:ca.template});
+   const c=ca.id;
+   if(data.records[c].length>30000)throw Error("Nombre de fiches trop élevé.");
+   out.records[c]=data.records[c].map(r=>{
+    if(!r||typeof r.id!=="string"||!r.id||ids.has(r.id)||!r.fields||typeof r.fields!=="object")throw Error("Fiche invalide ou identifiant dupliqué.");
+    ids.add(r.id);let fields={},links={},source={...r.fields},notes=clean(r.notes);
+    if(ca.template==="Entretien"){
+      let old=[["premier_appel","1er appel"],["premier_entretien","1er entretien"],["deuxieme_appel","2e appel"],["deuxieme_entretien","2e entretien"]];
+      if(!source.date_entretien)source.date_entretien=clean(source.deuxieme_entretien)||clean(source.premier_entretien);
+      const oldNotes=old.filter(([key])=>clean(source[key]).trim()).map(([key,label])=>label+" : "+source[key]);
+      if(oldNotes.length)notes=[notes,"Historique précédent : "+oldNotes.join(" • ")].filter(Boolean).join("\n");
+    }
+    if(ca.template==="General"){
+      const extra=[["cabinet","Cabinet"],["premier_appel","1er appel"]].filter(([key])=>clean(source[key]).trim()).map(([key,label])=>label+" : "+source[key]);
+      if(extra.length)notes=[notes,"Historique précédent : "+extra.join(" • ")].filter(Boolean).join("\n");
+    }
+    for(const [k] of TEMPLATES[ca.template].fields){let v=source[k];if(v!==undefined&&typeof v!=="string")throw Error("Valeur de fiche invalide.");fields[k]=clean(v);if(typeof r.links?.[k]==="string")links[k]=r.links[k];}
+    if(!Object.values(fields).some(v=>v.trim())&&!Object.keys(links).length)throw Error("Fiche vide.");
+    if(r.manualStatus&&!MANUAL.includes(r.manualStatus))throw Error("Statut non reconnu.");
+    return {id:r.id,sourceRow:Number.isInteger(r.sourceRow)&&r.sourceRow>0?r.sourceRow:null,fields,links,manualStatus:clean(r.manualStatus),notes};
+   });
+ }
+ return out;
+}
+function allRecords(m=model){return Object.keys(m.records).flatMap(c=>m.records[c].map(r=>({r,c})));}
+function duplicateMap(m=model){const map={};for(const {r,c} of allRecords(m)){if(!jobKind(c))continue;let l=norm(r.fields.lien_linkedin);if(l)map[l]=(map[l]||0)+1;}return map;}
+function statusCounts(m=model,today=localToday()){const counts={};for(const {r,c} of allRecords(m)){let s=derived(r,c,today);counts[s]=(counts[s]||0)+1;}return Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));}
+function upcoming(m=model,today=localToday()){
+ let a=[],seen=new Set();
+ for(const c of Object.keys(m.records).filter(c=>kind(c)==="Entretien"||jobKind(c))){for(const r of m.records[c]){
+   let f=r.fields;for(const k of kind(c)==="Entretien"?["date_entretien"]:["premier_entretien"]){
+    let date=iso(f[k]);if(!date||date<today)continue;
+    let name=jobKind(c)&&norm(f.entreprise)!=="no"&&clean(f.entreprise).trim()?f.entreprise:displayName(r,c);
+    let key=norm(name)+"|"+date;if(seen.has(key))continue;seen.add(key);
+    a.push({r,c,date,name,kind:kind(c)==="Entretien"?"Entretien":"1er entretien"});
+   }
+ }}
+ return a.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function applicationMonths(m=model){
+ const counts={};for(const c of Object.keys(m.records).filter(c=>kind(c)!=="Entretien"))for(const r of m.records[c]){const v=iso(r.fields.date_postule);if(v){let k=v.slice(0,7);counts[k]=(counts[k]||0)+1;}}
+ const keys=Object.keys(counts).sort();if(!keys.length)return [];
+ let [y,mo]=keys[keys.length-1].split("-").map(Number);let end=new Date(y,mo-1,1);
+ const start=new Date(end.getFullYear(),end.getMonth()-5,1),first=keys[0];
+ let current=start;const firstDate=new Date(+first.slice(0,4),+first.slice(5)-1,1);if(firstDate>current)current=firstDate;
+ let out=[];for(let i=0;i<24&&current<=end;i++){let key=current.getFullYear()+"-"+String(current.getMonth()+1).padStart(2,"0");out.push({key,label:current.toLocaleDateString("fr-FR",{month:"short",year:"2-digit"}),count:counts[key]||0});current=new Date(current.getFullYear(),current.getMonth()+1,1);}
+ return out;
+}
+function persist(next){
+ try{const checked=validate(next),s=JSON.stringify(checked);if(invoke("storeRecords",s)!==true){flash("Impossible d’enregistrer. Vos modifications ne sont pas sauvegardées.");return false;}model=checked;applyCategories(model);loadFailed=false;return true;}
+ catch(e){flash(e.message||"Données invalides.");return false;}
+}
+function load(){
+ try{const raw=invoke("loadRecords");if(!raw)throw Error("Fichier de départ indisponible.");model=validate(JSON.parse(raw));applyCategories(model);}
+ catch(e){loadFailed=true;flash("Données locales illisibles. Ne modifiez pas les fiches avant d’avoir restauré une sauvegarde.");}
+}
+function flash(msg){$("notice").textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$("notice").textContent="",4500);}
+function setTab(t){if(t!==tab){tab=t;query="";statusFilter="";monthFilter="";sortMode="recent";pageLimit=30;}render();window.scrollTo(0,0);}
+function card(){return elem("section","card");}
+function heading(title,sub){let h=elem("div","hero");h.append(elem("h1","",title));if(sub)h.append(elem("div","sub",sub));return h;}
+function section(title,content){let wrap=elem("section","section");wrap.append(elem("h2","",title),content);return wrap;}
+function barRow(label,v,max){let row=elem("div","bar-row"),track=elem("div","track"),fill=elem("span","fill");fill.style.width=(max?Math.max(0,Math.min(100,v/max*100)):0)+"%";track.append(fill);row.append(elem("div","bar-label",label),track,elem("div","bar-value",number(v)));return row;}
+function dashboard(){
+ let root=elem("div");root.append(heading("Mon tableau de bord","Vos candidatures et rendez-vous, conservés sur ce téléphone."));
+ if(loadFailed)root.append(elem("div","empty","Les données sont momentanément indisponibles. Utilisez les paramètres pour restaurer votre sauvegarde."));
+ const quick=elem("div","actions");quick.append(button("+ Candidature","primary",addApplication),button("+ Entretien","secondary",addInterview));root.append(quick);
+ let total=allRecords().length,applied=allRecords().filter(x=>kind(x.c)!=="Entretien"&&iso(x.r.fields.date_postule)).length;
+ let grid=elem("div","metrics");let totals=[["▥",total,"Fiches de suivi","dashboard"],["✓",applied,"Candidatures datées","categories"],["◷",upcoming().length,"Entretiens à venir","categories"],["▧",CATS.length,"Catégories","categories"]];
+ totals.forEach((x,i)=>{let b=button("","metric"+(i===0?" accent":""),()=>setTab(x[3]));b.append(elem("div","metric-icon",x[0]),elem("div","number",number(x[1])),elem("small","",x[2]));grid.append(b);});root.append(grid);
+ let events=upcoming(),up=card();up.classList.add("upcoming");
+ if(events.length){events.slice(0,6).forEach(e=>{let row=elem("div","event"),d=elem("div","event-date");let date=iso(e.date);d.append(elem("strong","",String(+date.slice(8))),elem("span","",displayDate(date,true).replace(/^\d+\s*/,"")));let content=elem("div","grow");content.append(elem("div","event-title",e.name),elem("div","event-sub",e.kind+" • "+dayName(date)+" "+displayDate(date)));row.append(d,content,button("Voir","small-btn",()=>openEdit(e.c,e.r.id)));up.append(row);});}
+ else up.append(elem("div","empty","Aucun entretien à venir enregistré."));
+ let urow=elem("div","actions");urow.append(button("+ Ajouter un entretien","primary",addInterview));up.append(urow);
+ root.append(section("Prochains entretiens",up));
+ let cat=card();cat.append(button("+ Ajouter une catégorie","primary",()=>setTab("categories")));let max=Math.max(1,...CATS.map(k=>model.records[k].length));for(let c of CATS){let row=barRow(CATEGORY[c].title,model.records[c].length,max);cat.append(row);}cat.append(elem("div","caption","Nombre de fiches par onglet • "+number(total)+" au total"));root.append(section("Répartition des fiches",cat));
+ let ch=card(),months=applicationMonths(),chart=elem("div","chart"),highest=Math.max(1,...months.map(x=>x.count));
+ if(months.length){for(const m of months){let col=elem("div","col"),b=elem("div","chart-bar");b.style.height=(m.count?Math.max(4,(m.count/highest)*106):2)+"px";col.append(elem("strong","",number(m.count)),b,elem("span","",m.label));chart.append(col);}ch.append(chart,elem("div","caption","Candidatures datées. Les dates texte ou vides sont exclues."));}
+ else ch.append(elem("div","empty","Aucune candidature datée."));
+ root.append(section("Évolution mensuelle",ch));
+ let ss=card(),sc=statusCounts(),maximum=Math.max(1,...sc.map(x=>x[1]));for(const [label,count] of sc)ss.append(barRow(label,count,maximum));ss.append(elem("div","caption","Une fiche compte pour un statut. Les statuts sont calculés depuis les dates et états d’origine, sauf choix manuel."));root.append(section("Statuts de suivi",ss));
+ return root;
+}
+function filterItems(cat){
+ let list=model.records[cat].map((r,i)=>({r,i}));
+ let q=norm(query);
+ if(q)list=list.filter(({r})=>norm(Object.values(r.fields).join(" ")+" "+Object.values(r.links).join(" ")+" "+r.notes+" "+derived(r,cat)).includes(q));
+ if(statusFilter)list=list.filter(({r})=>derived(r,cat)===statusFilter);
+ if(monthFilter)list=list.filter(({r})=>dateFor(r,cat)?.startsWith(monthFilter));
+ if(sortMode==="recent")list.sort((a,b)=>(dateFor(b.r,cat)||"").localeCompare(dateFor(a.r,cat)||"")||b.i-a.i);
+ if(sortMode==="source")list.sort((a,b)=>a.i-b.i);
+ if(sortMode==="old")list.sort((a,b)=>(dateFor(a.r,cat)||"9999").localeCompare(dateFor(b.r,cat)||"9999")||a.i-b.i);
+ if(sortMode==="az")list.sort((a,b)=>displayName(a.r,cat).localeCompare(displayName(b.r,cat),"fr"));
+ return list;
+}
+function makeSelect(opts,value,fn,aria){let s=elem("select");s.setAttribute("aria-label",aria);for(const [val,t] of opts){let op=elem("option","",t);op.value=val;s.append(op);}s.value=value;s.onchange=()=>fn(s.value);return s;}
+function infoLine(label,v){if(!clean(v).trim())return null;return elem("span","badge",label+" : "+(iso(v)?displayDate(v,true):v));}
+function recordCard(r,c,index,dups){
+ const meta=CATEGORY[c],f=r.fields,s=derived(r,c),out=card();out.classList.add("listcard");
+ let row=elem("div","row");row.append(elem("div","source-icon "+c,meta.icon));let content=elem("div","grow");
+ let title=displayName(r,c);content.append(elem("div","title-main",title));
+ let subtitle=jobKind(c)?[f.entreprise,f.ville].filter(v=>v&&norm(v)!=="no").join(" • "):kind(c)==="Ecole"?f.ville:kind(c)==="Entretien"?"Suivi des rendez-vous":"Établissement public";
+ if(subtitle)content.append(elem("div","caption long",subtitle));row.append(content,button("Ouvrir","small-btn",()=>openEdit(c,r.id)));out.append(row);
+ let chips=elem("div","list-meta");chips.append(elem("span","chip "+badgeClass(s),s));
+ let date=dateFor(r,c);if(date)chips.append(elem("span","badge",displayDate(date)));
+ if(jobKind(c)&&f.lien_linkedin&&dups[norm(f.lien_linkedin)]>1)chips.append(elem("span","chip warn","Lien ×"+dups[norm(f.lien_linkedin)]));
+ if(kind(c)==="Etat"&&f.acces)chips.append(elem("span","badge","Accès : "+f.acces));
+ if(jobKind(c)&&f.type_contrat&&norm(f.type_contrat)!=="no")chips.append(elem("span","badge",f.type_contrat));
+ if(kind(c)!=="Entretien")chips.append(elem("span","caption","#"+(index+1)));
+ out.append(chips);
+ return out;
+}
+function listPage(c){
+ let root=elem("div"),meta=CATEGORY[c],h=heading(meta.title,meta.desc+" • "+number(model.records[c].length)+" fiches");let hrow=elem("div","row between");hrow.append(h,button("+ Ajouter","primary",()=>openEdit(c,null)));root.append(hrow);
+ let search=elem("div","searchbox"),input=elem("input");input.type="search";input.placeholder="Rechercher un poste, entreprise, ville…";input.setAttribute("aria-label","Recherche");input.value=query;input.oninput=()=>{query=input.value;pageLimit=30;paintList();};search.append(input);root.append(search);
+ let filters=elem("div","filters"),opts=[...new Set(model.records[c].map(r=>derived(r,c)))].sort((a,b)=>a.localeCompare(b,"fr"));if(statusFilter&&!opts.includes(statusFilter))statusFilter="";
+ filters.append(makeSelect([["","Tous les statuts"],...opts.map(x=>[x,x])],statusFilter,v=>{statusFilter=v;pageLimit=30;paintList();},"Filtrer par statut"));
+ let months=[...new Set(model.records[c].map(r=>dateFor(r,c)?.slice(0,7)).filter(Boolean))].sort().reverse();if(monthFilter&&!months.includes(monthFilter))monthFilter="";
+ filters.append(makeSelect([["","Toutes les dates"],...months.map(x=>[x,new Date(+x.slice(0,4),+x.slice(5)-1,1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})])],monthFilter,v=>{monthFilter=v;pageLimit=30;paintList();},"Filtrer par mois"));
+ filters.append(makeSelect([["recent","Plus récentes"],["old","Plus anciennes"],["source","Ordre d’origine"],["az","Nom A-Z"]],sortMode,v=>{sortMode=v;pageLimit=30;paintList();},"Trier"));root.append(filters);
+ let list=elem("div");list.id="recordList";root.append(list);return root;
+}
+function paintList(){
+ let holder=$("recordList");if(!holder)return;holder.replaceChildren();let c=tab,arr=filterItems(c),dups=duplicateMap();holder.append(elem("div","caption listtop",number(arr.length)+" résultat(s)"));
+ if(!arr.length)holder.append(elem("div","empty","Aucune fiche ne correspond aux filtres."));
+ else arr.slice(0,pageLimit).forEach(({r,i})=>holder.append(recordCard(r,c,i,dups)));
+ if(arr.length>pageLimit){let more=button("Afficher "+Math.min(30,arr.length-pageLimit)+" autres fiches","secondary",()=>{pageLimit+=30;paintList();});holder.append(more);}
+}
+function blank(cat){const fields={};CATEGORY[cat].fields.forEach(([k])=>fields[k]="");return{id:cat.toLowerCase()+"-local-"+Date.now()+"-"+Math.random().toString(36).slice(2,9),sourceRow:null,fields,links:{},manualStatus:"",notes:""};}
+function validLink(v){if(!v)return "";if(/^https?:\/\/[^\s]+$/i.test(v)||/^mailto:[^\s]+$/i.test(v)||/^tel:[+\d -]+$/i.test(v))return v;if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return "mailto:"+v;return "";}
+function fieldEditor(r,key,label,kind,cat){
+ let wrap=elem("div","field"),id="f_"+key,lab=elem("label","",label);lab.htmlFor=id;wrap.append(lab);
+ let original=r.fields[key]||"",input=elem("input");
+ if(kind==="date"||kind==="mixed"){
+   let date=iso(original);input.type="date";input.id=id;input.value=date||"";
+   let raw=elem("input");raw.type="text";raw.id=id+"_raw";raw.value=date?"":original;raw.placeholder="Texte si nécessaire (ex. Att, Expire)";
+   wrap.append(input);
+   if(kind==="mixed"||(!date&&original)){wrap.append(raw,elem("div","caption","Choisir une date ou conserver la valeur texte. La date sélectionnée remplace le texte."));}
+   else raw.hidden=true;
+   input.oninput=()=>{if(input.value)raw.value="";};raw.oninput=()=>{if(raw.value)input.value="";};
+   editing.readers[key]=()=>input.value?((date===input.value&&original.includes("T"))?original:input.value):raw.value;
+ }else{
+   input.type=kind==="mail"?"text":kind==="phone"?"text":"text";input.id=id;input.value=original;if(kind==="phone")input.inputMode="tel";if(key===CATEGORY[cat].name)input.required=true;wrap.append(input);
+   editing.readers[key]=()=>input.value;
+ }
+ let link=validLink(r.links[key])||validLink(original);
+ if(link||["link","mail","phone"].includes(kind)&&original){let row=elem("div","linked");if(link)row.append(button("Ouvrir le lien d’origine ↗","small-btn",()=>invoke("openLink",link)));if(original)row.append(button("Copier","small-btn",()=>invoke("copy",original)));if(!link&&kind==="phone"&&/^\+?[\d -]{5,}$/.test(original))row.append(button("Composer","small-btn",()=>invoke("openLink","tel:"+original.replace(/\s|-/g,""))));wrap.append(row);}
+ return wrap;
+}
+function openEdit(cat,id){
+ if(loadFailed){flash("Restaurez une sauvegarde avant de modifier.");return;}
+ let existing=(model.records[cat]||[]).find(r=>r.id===id),r=existing?clone(existing):blank(cat);
+ editing={cat,record:r,existing:!!existing,readers:{}};
+ $("formCategory").textContent=CATEGORY[cat].title;$("formTitle").textContent=existing?"Détail / Modifier":"Ajouter une fiche";$("deleteRecord").hidden=!existing;
+ let target=$("formFields");target.replaceChildren();
+ if(existing&&r.sourceRow)target.append(elem("p","caption","Ligne d’origine : "+r.sourceRow));
+ for(const [k,l,t] of CATEGORY[cat].fields)target.append(fieldEditor(r,k,l,t,cat));
+ if(jobKind(cat)&&r.fields.lien_linkedin){let d=duplicateMap()[norm(r.fields.lien_linkedin)]||0;target.append(elem("p","caption","Occurrences du lien : "+d));}
+ if(r.fields.date_postule&&iso(r.fields.date_postule))target.append(elem("p","caption","Jour de candidature : "+dayName(r.fields.date_postule)));
+ let st=elem("div","field");st.append(elem("label","","Statut de suivi (facultatif)"));let select=makeSelect(MANUAL.map(x=>[x,x||"Automatique : "+derived({...r,manualStatus:""},cat)]),r.manualStatus,()=>{},"Statut de suivi");select.id="manualStatus";st.append(select,elem("div","caption","Automatique utilise les dates et les états d’origine. Un choix manuel ne modifie pas les champs importés."));target.append(st);
+ let notes=elem("textarea");notes.id="notes";notes.value=r.notes;notes.placeholder="Relance, détails de l’entretien, prochaine action…";let n=elem("div","field");let lab=elem("label","","Notes personnelles");lab.htmlFor="notes";n.append(lab,notes);target.append(n);
+ let err=elem("div","form-error");err.id="formError";target.append(err);$("overlay").classList.remove("hide");
+}
+function addApplication(){
+ const c=model.categories.find(x=>x.id==="General")||model.categories.find(x=>x.template==="General"||x.template==="Prive");
+ if(c){openEdit(c.id,null);return;}
+ setTab("categories");
+}
+function addInterview(){
+ if(loadFailed){flash("Restaurez vos données avant de modifier.");return;}
+ const existing=model.categories.find(c=>c.template==="Entretien");
+ if(existing){openEdit(existing.id,null);return;}
+ if(model.categories.length>=50){flash("Maximum 50 catégories. Utilisez une catégorie existante.");return;}
+ let title="Entretiens",n=2;while(model.categories.some(c=>norm(c.title)===norm(title)))title="Entretiens "+n++;
+ let draft={id:"cat-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),title,template:"Entretien"};
+ CATEGORY[draft.id]={...TEMPLATES.Entretien,title,kind:"Entretien"};
+ openEdit(draft.id,null);
+ if(editing)editing.pendingCategory=draft;
+}
+function closeEdit(){$("overlay").classList.add("hide");if(editing?.pendingCategory&&!model.records[editing.cat])delete CATEGORY[editing.cat];editing=null;}
+function saveEdit(){
+ if(!editing)return;let {cat,record,existing,readers,pendingCategory}=editing,r=clone(record);
+ for(const [key] of CATEGORY[cat].fields){
+  let v=readers[key]();if(v!==r.fields[key])delete r.links[key];r.fields[key]=v;
+ }
+ if(!r.fields[CATEGORY[cat].name].trim()){$("formError").textContent="Veuillez renseigner "+CATEGORY[cat].fields[0][1]+".";return;}
+ r.manualStatus=$("manualStatus").value;r.notes=$("notes").value;
+ let next=clone(model);if(pendingCategory){next.categories.push(pendingCategory);next.records[cat]=[];}if(existing){let i=next.records[cat].findIndex(x=>x.id===r.id);if(i<0)return;next.records[cat][i]=r;}else next.records[cat].push(r);
+ if(persist(next)){closeEdit();render();flash(existing?"Fiche modifiée.":"Fiche ajoutée.");}
+}
+function deleteEdit(){
+ if(!editing||!editing.existing)return;if(!window.confirm("Supprimer définitivement cette fiche locale ?"))return;let {cat,record}=editing,next=clone(model);next.records[cat]=next.records[cat].filter(x=>x.id!==record.id);if(persist(next)){closeEdit();render();flash("Fiche supprimée.");}
+}
+function csvEscape(v){let s=String(v??"");if(/^[=+\-@\t]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function csvFor(cat){
+ const fields=CATEGORY[cat].fields;
+ let labels=["N°",...fields.map(x=>x[1]),"Statut de suivi","Notes",...fields.map(x=>"Lien d’origine : "+x[1])];
+ if(jobKind(cat))labels.push("Jour","Occurrences du lien");
+ let dups=duplicateMap();
+ let rows=[labels,...model.records[cat].map((r,i)=>{let v=[i+1,...fields.map(([k])=>r.fields[k]),derived(r,cat),r.notes,...fields.map(([k])=>r.links[k]||"")];if(jobKind(cat))v.push(dayName(r.fields.date_postule),r.fields.lien_linkedin?dups[norm(r.fields.lien_linkedin)]||1:"");return v;})];
+ return "\uFEFF"+rows.map(r=>r.map(csvEscape).join(";")).join("\r\n");
+}
+function createCategory(title,template){
+ title=clean(title).trim();
+ if(loadFailed){flash("Restaurez les données avant de créer une catégorie.");return false;}
+ if(!title||title.length>40||!Object.hasOwn(TEMPLATES,template)){flash("Saisissez un nom valide (40 caractères max.).");return false;}
+ if(model.categories.some(c=>norm(c.title)===norm(title))){flash("Cette catégorie existe déjà.");return false;}
+ if(model.categories.length>=50){flash("Maximum 50 catégories.");return false;}
+ const id="cat-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+ const next=clone(model);next.categories.push({id,title,template});next.records[id]=[];
+ if(!persist(next))return false;
+ flash("Catégorie ajoutée.");setTab(id);return true;
+}
+function renameCategory(id){
+ const spec=model.categories.find(c=>c.id===id);if(!spec||loadFailed)return;
+ const title=window.prompt("Nouveau nom de la catégorie",spec.title);
+ if(title===null)return;
+ const value=title.trim();
+ if(!value||value.length>40||model.categories.some(c=>c.id!==id&&norm(c.title)===norm(value))){flash("Nom invalide ou déjà utilisé.");return;}
+ const next=clone(model);next.categories.find(c=>c.id===id).title=value;
+ if(persist(next)){render();flash("Catégorie renommée.");}
+}
+function removeEmptyCategory(id){
+ if(model.categories.length<=1||model.records[id]?.length){flash("Seules les catégories vides peuvent être supprimées. Une catégorie doit rester.");return;}
+ if(!window.confirm("Supprimer cette catégorie vide ?"))return;
+ const next=clone(model);next.categories=next.categories.filter(c=>c.id!==id);delete next.records[id];
+ if(persist(next)){setTab("categories");flash("Catégorie supprimée.");}
+}
+function categoriesPage(){
+ const root=elem("div");root.append(heading("Mes catégories","Créez, renommez ou ouvrez vos catégories. Les fiches restent locales."));
+ const add=card();add.append(elem("h2","","Nouvelle catégorie"));
+ const label=elem("label","","Nom de la catégorie"),input=elem("input");input.id="newCategoryName";input.placeholder="Ex. État, Privé, École, Stage…";input.maxLength=40;label.append(input);add.append(label);
+ const tl=elem("label","","Modèle de fiche (facultatif)");let template=makeSelect([["General","Général"],["Etat","État / concours"],["Prive","Privé / emploi"],["Ecole","École"],["Entretien","Entretien"]],"General",v=>{},"Modèle de fiche");template.id="newCategoryTemplate";tl.append(template);add.append(tl);
+ add.append(button("+ Créer la catégorie","primary",()=>createCategory(input.value,template.value)));root.append(add);
+ const cc=card();cc.append(elem("h2","","Catégories enregistrées"));
+ for(const c of CATS){const row=elem("div","category-row");let text=elem("div","grow");text.append(elem("strong","",CATEGORY[c].title),elem("div","caption",number(model.records[c].length)+" fiche(s)"));const actions=elem("div","actions");actions.append(button("Ouvrir","small-btn",()=>setTab(c)),button("+ Fiche","small-btn",()=>openEdit(c,null)),button("Renommer","small-btn",()=>renameCategory(c)));
+ if(model.categories.length>1&&model.records[c].length===0)actions.append(button("Supprimer","danger",()=>removeEmptyCategory(c)));
+ row.append(text,actions);cc.append(row);}
+ root.append(cc);return root;
+}
+
+function dataPage(){
+ let root=elem("div");root.append(heading("Données & sauvegardes","Toutes les données restent sur le téléphone. Aucune connexion Internet requise."));
+ let overview=card();overview.append(elem("h2","","Fiches enregistrées"),elem("p","sub","Les catégories se remplissent directement depuis le téléphone."));
+ for(const c of CATS){let line=elem("div","row between");line.append(elem("span","",CATEGORY[c].title),elem("strong","",number(model.records[c].length)));overview.append(line);}root.append(overview);
+ let backup=card();backup.append(elem("h2","","Sauvegarde manuelle"),elem("p","sub","Enregistrez une copie JSON complète dans un dossier local de votre téléphone, puis restaurez-la sur un autre appareil. La restauration remplace la base locale après confirmation."));
+ let br=elem("div","actions");br.append(button("Exporter JSON","primary",()=>invoke("exportFile","Suivi_Candidatures_sauvegarde.json",JSON.stringify(model),"application/json")),button("Restaurer JSON","secondary",()=>invoke("selectBackup")));backup.append(br);root.append(backup);
+ let ex=card();ex.append(elem("h2","","Exporter en CSV"),elem("p","sub","Fichiers CSV par catégorie, séparateur point-virgule. Le JSON est recommandé pour restaurer la base."));
+ let actions=elem("div","actions");for(const c of CATS)actions.append(button(CATEGORY[c].title+" CSV","small-btn",()=>invoke("exportFile","Candidatures_"+c+".csv",csvFor(c),"text/csv")));ex.append(actions);root.append(ex);
+ root.append(elem("p","caption","Suivi Candidatures • version 1.2 locale • aucune permission Internet. Les liens d’offres s’ouvrent uniquement dans les applications externes à votre demande."));
+ return root;
+}
+window.restoreNative=function(raw){
+ try{let next=validate(JSON.parse(raw));const total=allRecords(next).length;if(!window.confirm("Restaurer "+number(total)+" fiches et remplacer les données actuelles ?"))return;if(persist(next)){setTab("dashboard");flash("Sauvegarde restaurée.");}}
+ catch(e){flash(e.message||"Fichier de sauvegarde invalide.");}
+};
+function render(){let main=$("main");if(!main)return;main.replaceChildren(tab==="dashboard"?dashboard():tab==="data"?dataPage():tab==="categories"?categoriesPage():listPage(tab));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(CATS.includes(tab))paintList();}
+window.handleBack=()=>{if(editing){closeEdit();return true;}if(CATS.includes(tab)){setTab("categories");return true;}if(tab!=="dashboard"){setTab("dashboard");return true;}return false;};
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$("dataButton").onclick=()=>setTab("data");$("closeForm").onclick=closeEdit;$("cancelForm").onclick=closeEdit;$("saveRecord").onclick=saveEdit;$("deleteRecord").onclick=deleteEdit;
+load();render();
+</script></body></html>
