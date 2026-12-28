@@ -1,0 +1,17 @@
+# Never commit credentials, Android signatures, personal data or compiled outputs
+.gradle/
+.idea/
+**/build/
+local.properties
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.pass
+*.xlsx
+*.xls
+*.csv
+**/private/
+.env*
+signing.properties
+android/assets/seed.local.json
